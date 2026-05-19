@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checklist de Objetivos — Equipo CX · SFleet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F4F1;
+    --surface: #FFFFFF;
+    --surface-2: #F0EEE9;
+    --border: #E2DED6;
+    --border-strong: #C8C3B8;
+    --text-primary: #1A1916;
+    --text-secondary: #6B6760;
+    --text-muted: #9E9A93;
+    --accent: #1D3557;
+    --accent-light: #E8EDF3;
+    --accent-mid: #4A7098;
+    --green: #2D6A4F;
+    --green-bg: #EAF4EE;
+    --green-border: #A8D5BA;
+    --amber: #92400E;
+    --amber-bg: #FEF3C7;
+    --amber-border: #FCD34D;
+    --red: #991B1B;
+    --red-bg: #FEE2E2;
+    --red-border: #FCA5A5;
+    --blue: #1E40AF;
+    --blue-bg: #EFF6FF;
+    --blue-border: #BFDBFE;
+    --cp: #3B2D8F;
+    --cp-bg: #EDEAF8;
+    --cp-border: #C4BAF0;
+    --mp: #065F46;
+    --mp-bg: #D1FAE5;
+    --mp-border: #6EE7B7;
+    --lp: #92400E;
+    --lp-bg: #FEF3C7;
+    --lp-border: #FCD34D;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --transition: 0.18s ease;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ─── Top bar ─── */
+  .topbar {
+    background: var(--accent);
+    padding: 0 2rem;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #fff;
+    letter-spacing: 0.02em;
+  }
+  .topbar-logo span { color: #90BAD8; }
+  .topbar-divider {
+    width: 1px; height: 20px;
+    background: rgba(255,255,255,0.2);
+  }
+  .topbar-title {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .topbar-right {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .topbar-period {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ─── Main layout ─── */
+  .main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ─── Page header ─── */
+  .page-header {
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .page-header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+    color: var(--text-primary);
+    line-height: 1.2;
+  }
+  .page-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  .header-stats {
+    display: flex; gap: 10px;
+  }
+  .stat-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 6px 14px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .stat-pill strong { color: var(--text-primary); }
+
+  /* ─── Team grid ─── */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* ─── Member card ─── */
+  .member-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow var(--transition), transform var(--transition);
+  }
+  .member-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    padding: 1.25rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-identity {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+  }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: #fff;
+    letter-spacing: 0.03em;
+    flex-shrink: 0;
+  }
+  .avatar.av-teal { background: #0D7377; }
+  .avatar.av-rose { background: #9D174D; }
+  .avatar.av-olive { background: #3B6A25; }
+
+  .card-name { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .card-role { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+
+  .card-progress-wrap {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-pct {
+    font-size: 13px; font-weight: 600; color: var(--accent); min-width: 34px;
+  }
+  .progress-track {
+    flex: 1; height: 5px; border-radius: 3px;
+    background: var(--surface-2); overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 3px;
+    background: var(--accent);
+    transition: width 0.4s ease;
+  }
+  .card-count { font-size: 11px; color: var(--text-muted); }
+
+  /* ─── Periods inside card ─── */
+  .card-body { flex: 1; }
+
+  .period-block { border-bottom: 1px solid var(--border); }
+  .period-block:last-child { border-bottom: none; }
+
+  .period-toggle {
+    width: 100%;
+    background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    padding: 0.65rem 1.25rem;
+    text-align: left;
+    transition: background var(--transition);
+  }
+  .period-toggle:hover { background: var(--surface-2); }
+
+  .period-dot {
+    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+  }
+  .dot-cp { background: var(--cp); }
+  .dot-mp { background: var(--mp); }
+  .dot-lp { background: var(--lp); }
+
+  .period-label {
+    flex: 1; font-size: 12px; font-weight: 600;
+    color: var(--text-primary); letter-spacing: 0.02em;
+  }
+  .period-sub { font-size: 11px; color: var(--text-muted); }
+  .period-badge-sm {
+    font-size: 10px; padding: 2px 7px; border-radius: 20px;
+    font-weight: 500;
+  }
+  .badge-cp { background: var(--cp-bg); color: var(--cp); border: 1px solid var(--cp-border); }
+  .badge-mp { background: var(--mp-bg); color: var(--mp); border: 1px solid var(--mp-border); }
+  .badge-lp { background: var(--lp-bg); color: var(--lp); border: 1px solid var(--lp-border); }
+
+  .chevron-icon {
+    font-size: 13px; color: var(--text-muted);
+    transition: transform var(--transition);
+  }
+  .chevron-icon.open { transform: rotate(180deg); }
+
+  .period-objectives {
+    padding: 0 1.25rem 0.75rem;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .period-objectives.hidden { display: none; }
+
+  /* ─── Objective row ─── */
+  .obj-row {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .obj-row:last-child { border-bottom: none; }
+
+  .obj-check {
+    width: 16px; height: 16px; border-radius: 4px;
+    border: 1.5px solid var(--border-strong);
+    background: var(--surface);
+    flex-shrink: 0; margin-top: 1px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all var(--transition);
+  }
+  .obj-check:hover { border-color: var(--accent); }
+  .obj-check.done {
+    background: var(--accent); border-color: var(--accent);
+  }
+  .obj-check.done::after {
+    content: '';
+    display: block; width: 9px; height: 5px;
+    border-left: 1.5px solid #fff; border-bottom: 1.5px solid #fff;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  .obj-content { flex: 1; min-width: 0; }
+  .obj-title {
+    font-size: 12px; font-weight: 500;
+    color: var(--text-primary); line-height: 1.4;
+  }
+  .obj-title.crossed {
+    text-decoration: line-through; color: var(--text-muted);
+  }
+  .obj-sub-text {
+    font-size: 11px; color: var(--text-muted);
+    margin-top: 1px; line-height: 1.35;
+  }
+
+  .status-chip {
+    font-size: 10px; padding: 2px 7px; border-radius: 20px;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    border: 1px solid transparent;
+    transition: all var(--transition);
+    margin-top: 1px;
+    font-weight: 500;
+  }
+  .status-chip:hover { opacity: 0.8; }
+  .chip-pending { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+  .chip-progress { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+  .chip-done { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+  .chip-blocked { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+  /* ─── Notes ─── */
+  .note-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 14px; color: var(--text-muted); margin-top: 1px;
+    padding: 0; transition: color var(--transition);
+    flex-shrink: 0;
+  }
+  .note-btn:hover { color: var(--accent); }
+  .note-area {
+    margin-top: 4px;
+    width: 100%;
+    font-size: 11px; font-family: 'DM Sans', sans-serif;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 5px 8px;
+    color: var(--text-primary);
+    background: var(--surface-2);
+    resize: none; outline: none;
+    min-height: 44px;
+    display: none;
+  }
+  .note-area:focus { border-color: var(--accent-mid); }
+  .note-area.visible { display: block; }
+
+  /* ─── Card footer ─── */
+  .card-footer {
+    padding: 0.75rem 1.25rem;
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: flex-end;
+  }
+  .btn-export {
+    font-size: 11px; font-family: 'DM Sans', sans-serif;
+    color: var(--accent); background: var(--accent-light);
+    border: 1px solid var(--cp-border);
+    border-radius: 20px; padding: 5px 12px;
+    cursor: pointer; font-weight: 500;
+    transition: all var(--transition);
+  }
+  .btn-export:hover { background: var(--accent); color: #fff; }
+
+  /* ─── Period legend bar ─── */
+  .legend {
+    display: flex; gap: 1rem; margin-bottom: 1.5rem;
+    align-items: center;
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .legend-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+
+  /* ─── Print / Export top button ─── */
+  .global-actions {
+    display: flex; gap: 8px; align-items: center;
+  }
+  .btn-global {
+    font-size: 12px; font-family: 'DM Sans', sans-serif;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px; padding: 5px 14px;
+    cursor: pointer; font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    background: rgba(255,255,255,0.08);
+    transition: all var(--transition);
+  }
+  .btn-global:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+  @media (max-width: 640px) {
+    .team-grid { grid-template-columns: 1fr; }
+    .page-header { flex-direction: column; align-items: flex-start; }
+    .header-stats { flex-wrap: wrap; }
+  }
+  @media print {
+    .topbar, .btn-global, .btn-export, .note-btn { display: none; }
+    .member-card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="topbar-brand">
+    <span class="topbar-logo">S<span>Fleet</span></span>
+    <div class="topbar-divider"></div>
+    <span class="topbar-title">Objetivos · Equipo CX</span>
+  </div>
+  <div class="global-actions">
+    <span class="topbar-period" id="topDate"></span>
+    <button class="btn-global" onclick="window.print()">Imprimir</button>
+    <button class="btn-global" onclick="exportAll()">Exportar resumen</button>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div>
+      <h1>Seguimiento de objetivos</h1>
+      <p>Equipo de Experiencia al Cliente · Corto, mediano y largo plazo</p>
+    </div>
+    <div class="header-stats" id="globalStats"></div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#3B2D8F"></div> Corto plazo (0–3 m)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#065F46"></div> Mediano plazo (3–6 m)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#92400E"></div> Largo plazo (6–12 m)</div>
+  </div>
+
+  <!-- Cards -->
+  <div class="team-grid" id="teamGrid"></div>
+
+</main>
+
+<script>
+const STATUSES = ["pending","progress","done","blocked"];
+const CHIP_CLASS = { pending:"chip-pending", progress:"chip-progress", done:"chip-done", blocked:"chip-blocked" };
+const CHIP_LABEL = { pending:"Pendiente", progress:"En progreso", done:"Completado", blocked:"Bloqueado" };
+
+const TEAM = [
+  {
+    id: "frida",
+    name: "Frida Tinoco",
+    role: "Ejecutiva de Experiencia al Cliente",
+    initials: "FT",
+    avatarClass: "",
+    periods: [
+      {
+        id: "cp", label: "Corto plazo", range: "0–3 meses",
+        dotClass: "dot-cp", badgeClass: "badge-cp",
+        objectives: [
+          { id:"ft-cp1", title:"Centralizar y documentar procesos clave", sub:"Facturación, contactos, acuerdos y requerimientos operativos." },
+          { id:"ft-cp2", title:"Garantizar atención y seguimiento oportuno", sub:"Monitoreo y comunicación constante con clientes." },
+          { id:"ft-cp3", title:"Crear línea base de salud de cartera", sub:"Segmentación inicial y detección de cuentas en riesgo." },
+          { id:"ft-cp4", title:"Fortalecer coordinación interna", sub:"Enlace entre cliente, facturación, soporte, monitoreo y ventas." },
+          { id:"ft-cp5", title:"Impulsar adopción y autoservicio", sub:"Materiales de apoyo y capacitaciones con herramientas de IA." },
+        ]
+      },
+      {
+        id: "mp", label: "Mediano plazo", range: "3–6 meses",
+        dotClass: "dot-mp", badgeClass: "badge-mp",
+        objectives: [
+          { id:"ft-mp1", title:"Implementar seguimiento mensual por cliente", sub:"Reuniones con revisión de KPIs, incidencias y oportunidades." },
+          { id:"ft-mp2", title:"Operar modelo de health score", sub:"Medición constante de riesgo, satisfacción y continuidad." },
+          { id:"ft-mp3", title:"Mejorar satisfacción del cliente", sub:"Establecer métricas base de NPS, CSAT y churn." },
+          { id:"ft-mp4", title:"Detectar oportunidades de crecimiento", sub:"Identificar ampliaciones, mejoras y nuevos servicios." },
+        ]
+      },
+      {
+        id: "lp", label: "Largo plazo", range: "6–12 meses",
+        dotClass: "dot-lp", badgeClass: "badge-lp",
+        objectives: [
+          { id:"ft-lp1", title:"Consolidar planes estratégicos por cuenta", sub:"Success plans, retención y crecimiento por cliente." },
+          { id:"ft-lp2", title:"Automatizar procesos de experiencia", sub:"Alertas, seguimientos, encuestas y gestión documental." },
+          { id:"ft-lp3", title:"Incrementar fidelización y expansión", sub:"Mejorar renovación, adopción y crecimiento de ingresos." },
+        ]
+      }
+    ]
+  },
+  {
+    id: "jennifer",
+    name: "Jennifer Tapia",
+    role: "Ejecutiva de Experiencia al Cliente",
+    initials: "JT",
+    avatarClass: "av-teal",
+    periods: [
+      {
+        id: "cp", label: "Corto plazo", range: "0–3 meses",
+        dotClass: "dot-cp", badgeClass: "badge-cp",
+        objectives: [
+          { id:"jt-cp1", title:"Centralizar tickets, gestorías e interacciones en IAN", sub:"100% de interacciones registradas en la plataforma." },
+          { id:"jt-cp2", title:"Garantizar seguimiento semanal a clientes", sub:"Comunicación oportuna sobre trámites y solicitudes." },
+          { id:"jt-cp3", title:"Reducir tiempos de respuesta y medir SLA", sub:"Inicio de medición formal de niveles de servicio." },
+          { id:"jt-cp4", title:"Implementar reportes operativos básicos", sub:"Estatus de documentos, adeudos y solicitudes activas." },
+          { id:"jt-cp5", title:"Gestión preventiva de trámites y vencimientos", sub:"Control por estado de requisitos y fechas críticas." },
+        ]
+      },
+      {
+        id: "mp", label: "Mediano plazo", range: "3–6 meses",
+        dotClass: "dot-mp", badgeClass: "badge-mp",
+        objectives: [
+          { id:"jt-mp1", title:"Implementar health score y monitoreo de riesgo", sub:"Seguimiento de riesgo por cuenta en cartera." },
+          { id:"jt-mp2", title:"Mejorar cumplimiento de SLA", sub:"Reducción de retrabajos y escalaciones operativas." },
+          { id:"jt-mp3", title:"Generar dashboards ejecutivos", sub:"Métricas de operación, satisfacción y adopción." },
+          { id:"jt-mp4", title:"Detectar oportunidades de crecimiento", sub:"Ampliaciones y renovaciones en cartera activa." },
+        ]
+      },
+      {
+        id: "lp", label: "Largo plazo", range: "6–12 meses",
+        dotClass: "dot-lp", badgeClass: "badge-lp",
+        objectives: [
+          { id:"jt-lp1", title:"Automatizar procesos recurrentes de gestorías", sub:"Estandarizar operación y reducir carga manual." },
+          { id:"jt-lp2", title:"Consolidar estrategias de fidelización", sub:"Prevención de churn y planes de retención activa." },
+          { id:"jt-lp3", title:"Participar en renovaciones y expansión estratégica", sub:"Apoyo activo en cierres y ampliaciones de contrato." },
+          { id:"jt-lp4", title:"Generar inteligencia operativa", sub:"Análisis de incidencias, tiempos y riesgos por cuenta." },
+          { id:"jt-lp5", title:"Escalar cartera de 3 a 6–10 clientes activos", sub:"Meta de crecimiento al cierre del año." },
+        ]
+      }
+    ]
+  },
+  {
+    id: "saul",
+    name: "Saúl Ruiz",
+    role: "Ejecutivo de Experiencia al Cliente",
+    initials: "SR",
+    avatarClass: "av-rose",
+    periods: [
+      {
+        id: "cp", label: "Corto plazo", range: "0–3 meses",
+        dotClass: "dot-cp", badgeClass: "badge-cp",
+        objectives: [
+          { id:"sr-cp1", title:"Estabilizar atención y seguimiento operativo", sub:"Respuesta oportuna a tickets e incidencias hasta su cierre." },
+          { id:"sr-cp2", title:"Segmentar y documentar la cartera de clientes", sub:"Clasificación por riesgo, adopción, tamaño y atención requerida." },
+          { id:"sr-cp3", title:"Asegurar facturación y seguimiento administrativo", sub:"Validar servicios activos y apoyar en cobranza puntual." },
+          { id:"sr-cp4", title:"Detectar cuentas con baja adopción o riesgo", sub:"Monitoreo de uso del sistema y seguimiento preventivo." },
+          { id:"sr-cp5", title:"Optimizar procesos operativos básicos", sub:"Herramientas y mejoras que reduzcan carga manual." },
+        ]
+      },
+      {
+        id: "mp", label: "Mediano plazo", range: "3–6 meses",
+        dotClass: "dot-mp", badgeClass: "badge-mp",
+        objectives: [
+          { id:"sr-mp1", title:"Establecer línea base de indicadores CX", sub:"Medir NPS, CSAT, churn y adopción para visibilidad." },
+          { id:"sr-mp2", title:"Optimizar onboarding y capacitación", sub:"Reducir tiempos y mejorar adopción de clientes y proveedores." },
+          { id:"sr-mp3", title:"Consolidar dashboards de control", sub:"Métricas clave para monitoreo y toma de decisiones." },
+        ]
+      },
+      {
+        id: "lp", label: "Largo plazo", range: "6–12 meses",
+        dotClass: "dot-lp", badgeClass: "badge-lp",
+        objectives: [
+          { id:"sr-lp1", title:"Implementar estrategias de retención y anti-churn", sub:"Detección anticipada de riesgos y acciones preventivas." },
+          { id:"sr-lp2", title:"Automatizar procesos y seguimiento operativo", sub:"Reducir tareas manuales con alertas y flujos automáticos." },
+        ]
+      }
+    ]
+  }
+];
+
+// ─── State ───
+const state = {};
+const notes = {};
+TEAM.forEach(m => m.periods.forEach(p => p.objectives.forEach(o => {
+  state[o.id] = { checked: false, status: "pending" };
+  notes[o.id] = "";
+})));
+
+function getProgress(member) {
+  let total = 0, done = 0;
+  member.periods.forEach(p => p.objectives.forEach(o => {
+    total++;
+    if (state[o.id].checked) done++;
+  }));
+  return { total, done, pct: total ? Math.round(done / total * 100) : 0 };
+}
+
+function getTotalProgress() {
+  let total = 0, done = 0;
+  TEAM.forEach(m => { const p = getProgress(m); total += p.total; done += p.done; });
+  return { total, done };
+}
+
+// ─── Build UI ───
+function buildCard(member) {
+  const card = document.createElement("div");
+  card.className = "member-card";
+  card.id = `card-${member.id}`;
+
+  // Header
+  const hdr = document.createElement("div");
+  hdr.className = "card-header";
+  hdr.innerHTML = `
+    <div class="card-identity">
+      <div class="avatar ${member.avatarClass}">${member.initials}</div>
+      <div>
+        <div class="card-name">${member.name}</div>
+        <div class="card-role">${member.role}</div>
+      </div>
+    </div>
+    <div class="card-progress-wrap">
+      <span class="card-pct" id="pct-${member.id}">0%</span>
+      <div class="progress-track"><div class="progress-fill" id="bar-${member.id}" style="width:0%"></div></div>
+      <span class="card-count" id="cnt-${member.id}">0/0</span>
+    </div>`;
+  card.appendChild(hdr);
+
+  // Body
+  const body = document.createElement("div");
+  body.className = "card-body";
+
+  member.periods.forEach(p => {
+    const block = document.createElement("div");
+    block.className = "period-block";
+
+    const toggle = document.createElement("button");
+    toggle.className = "period-toggle";
+    toggle.innerHTML = `
+      <div class="period-dot ${p.dotClass}"></div>
+      <div class="period-label">${p.label}</div>
+      <span class="period-badge-sm ${p.badgeClass}">${p.range}</span>
+      <svg class="chevron-icon open" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+    const objList = document.createElement("div");
+    objList.className = "period-objectives";
+    objList.id = `period-${member.id}-${p.id}`;
+
+    p.objectives.forEach(o => {
+      const row = document.createElement("div");
+      row.className = "obj-row";
+
+      const chk = document.createElement("div");
+      chk.className = "obj-check";
+      chk.id = `chk-${o.id}`;
+      chk.addEventListener("click", () => toggleCheck(o.id, member.id));
+
+      const content = document.createElement("div");
+      content.className = "obj-content";
+      content.innerHTML = `
+        <div class="obj-title" id="title-${o.id}">${o.title}</div>
+        <div class="obj-sub-text">${o.sub}</div>`;
+
+      const noteArea = document.createElement("textarea");
+      noteArea.className = "note-area";
+      noteArea.id = `note-${o.id}`;
+      noteArea.placeholder = "Observaciones…";
+      noteArea.rows = 2;
+      noteArea.addEventListener("input", e => { notes[o.id] = e.target.value; });
+      content.appendChild(noteArea);
+
+      const chip = document.createElement("span");
+      chip.className = `status-chip chip-pending`;
+      chip.id = `chip-${o.id}`;
+      chip.textContent = "Pendiente";
+      chip.addEventListener("click", () => cycleStatus(o.id, member.id));
+
+      const noteBtn = document.createElement("button");
+      noteBtn.className = "note-btn";
+      noteBtn.title = "Agregar nota";
+      noteBtn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>`;
+      noteBtn.addEventListener("click", () => {
+        noteArea.classList.toggle("visible");
+        if (noteArea.classList.contains("visible")) noteArea.focus();
+      });
+
+      row.appendChild(chk);
+      row.appendChild(content);
+      row.appendChild(chip);
+      row.appendChild(noteBtn);
+      objList.appendChild(row);
+    });
+
+    toggle.addEventListener("click", () => {
+      const chevron = toggle.querySelector(".chevron-icon");
+      objList.classList.toggle("hidden");
+      chevron.classList.toggle("open");
+    });
+
+    block.appendChild(toggle);
+    block.appendChild(objList);
+    body.appendChild(block);
+  });
+
+  card.appendChild(body);
+
+  // Footer
+  const footer = document.createElement("div");
+  footer.className = "card-footer";
+  const expBtn = document.createElement("button");
+  expBtn.className = "btn-export";
+  expBtn.textContent = "Ver resumen";
+  expBtn.addEventListener("click", () => exportMember(member));
+  footer.appendChild(expBtn);
+  card.appendChild(footer);
+
+  return card;
+}
+
+function toggleCheck(oid, mid) {
+  const s = state[oid];
+  s.checked = !s.checked;
+  s.status = s.checked ? "done" : (s.status === "done" ? "pending" : s.status);
+  updateObjectiveUI(oid);
+  updateCardProgress(mid);
+  updateGlobalStats();
+}
+
+function cycleStatus(oid, mid) {
+  const s = state[oid];
+  const idx = STATUSES.indexOf(s.status);
+  s.status = STATUSES[(idx + 1) % STATUSES.length];
+  s.checked = s.status === "done";
+  updateObjectiveUI(oid);
+  updateCardProgress(mid);
+  updateGlobalStats();
+}
+
+function updateObjectiveUI(oid) {
+  const s = state[oid];
+  const chk = document.getElementById(`chk-${oid}`);
+  const title = document.getElementById(`title-${oid}`);
+  const chip = document.getElementById(`chip-${oid}`);
+  if (chk) { chk.className = "obj-check" + (s.checked ? " done" : ""); }
+  if (title) { title.className = "obj-title" + (s.checked ? " crossed" : ""); }
+  if (chip) {
+    chip.className = `status-chip ${CHIP_CLASS[s.status]}`;
+    chip.textContent = CHIP_LABEL[s.status];
+  }
+}
+
+function updateCardProgress(mid) {
+  const member = TEAM.find(m => m.id === mid);
+  const { total, done, pct } = getProgress(member);
+  const pctEl = document.getElementById(`pct-${mid}`);
+  const barEl = document.getElementById(`bar-${mid}`);
+  const cntEl = document.getElementById(`cnt-${mid}`);
+  if (pctEl) pctEl.textContent = pct + "%";
+  if (barEl) barEl.style.width = pct + "%";
+  if (cntEl) cntEl.textContent = `${done}/${total}`;
+}
+
+function updateGlobalStats() {
+  const { total, done } = getTotalProgress();
+  const pct = Math.round(done / total * 100);
+  const el = document.getElementById("globalStats");
+  el.innerHTML = `
+    <div class="stat-pill"><strong>${done}</strong> / ${total} objetivos completados</div>
+    <div class="stat-pill"><strong>${pct}%</strong> avance global</div>`;
+}
+
+function exportMember(member) {
+  let txt = `Resumen — ${member.name}\n${"=".repeat(40)}\n`;
+  member.periods.forEach(p => {
+    txt += `\n${p.label} (${p.range})\n`;
+    p.objectives.forEach(o => {
+      const s = state[o.id];
+      const n = notes[o.id];
+      txt += `  • ${o.title} [${CHIP_LABEL[s.status]}]${n ? '\n    Nota: ' + n : ''}\n`;
+    });
+  });
+  const prog = getProgress(member);
+  txt += `\nProgreso: ${prog.done}/${prog.total} (${prog.pct}%)`;
+  const blob = new Blob([txt], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `objetivos_${member.name.replace(/ /g,"_").toLowerCase()}.txt`;
+  a.click();
+}
+
+function exportAll() {
+  let txt = `RESUMEN GLOBAL — EQUIPO CX · SFLEET\n${"=".repeat(50)}\n`;
+  txt += `Fecha: ${new Date().toLocaleDateString("es-MX", { day:"2-digit", month:"long", year:"numeric" })}\n\n`;
+  TEAM.forEach(m => {
+    const { done, total, pct } = getProgress(m);
+    txt += `${m.name} — ${done}/${total} (${pct}%)\n`;
+    m.periods.forEach(p => {
+      txt += `  ${p.label}:\n`;
+      p.objectives.forEach(o => {
+        const s = state[o.id];
+        const n = notes[o.id];
+        txt += `    • ${o.title} [${CHIP_LABEL[s.status]}]${n ? ' | ' + n : ''}\n`;
+      });
+    });
+    txt += "\n";
+  });
+  const blob = new Blob([txt], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `resumen_objetivos_cx_${new Date().toISOString().split("T")[0]}.txt`;
+  a.click();
+}
+
+// ─── Init ───
+const grid = document.getElementById("teamGrid");
+TEAM.forEach(m => grid.appendChild(buildCard(m)));
+TEAM.forEach(m => updateCardProgress(m.id));
+updateGlobalStats();
+
+document.getElementById("topDate").textContent =
+  new Date().toLocaleDateString("es-MX", { day:"2-digit", month:"long", year:"numeric" });
+</script>
+</body>
+</html>
